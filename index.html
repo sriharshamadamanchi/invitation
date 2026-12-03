@@ -229,7 +229,7 @@ button{font:inherit;color:inherit}
   radial-gradient(50% 40% at 100% 0%,rgba(255,200,120,.35),transparent 70%),
   radial-gradient(50% 40% at 0% 100%,rgba(240,200,130,.28),transparent 70%),var(--cream)}
 .event-grid{display:grid;grid-template-columns:1fr;gap:34px;max-width:900px;margin:56px auto 0}
-@media (min-width:820px){.event-grid{grid-template-columns:1fr 1fr;gap:40px}}
+@media (min-width:820px){.event-grid{grid-template-columns:1fr 1fr;gap:40px}.event.solo{grid-column:1/-1;justify-self:center;width:calc(50% - 20px)}}
 .event{position:relative;isolation:isolate;padding:150px 30px 48px;text-align:center}
 .event .arch-svg path.fill{fill:#fff}
 .event .ic{width:96px;height:96px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff7e0,#ffe0a8);box-shadow:0 0 0 2px var(--gold-l),0 10px 24px rgba(192,138,30,.25)}
@@ -734,6 +734,58 @@ a.yt:hover .yt-play svg{transform:scale(1.1)}
 .tf-seek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff1b8;box-shadow:0 0 0 3px rgba(192,138,30,.6)}
 .tf-time{flex:none;font-family:var(--caps);font-size:12px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
 @media (max-width:480px){.tf-bar{gap:6px;padding:20px 8px 6px}.tf-time{font-size:11px;letter-spacing:.04em}}
+
+/* engagement photos: horizontal scroll strip */
+.gallery{position:relative;padding:clamp(70px,9vw,110px) 0;background:linear-gradient(180deg,var(--cream),var(--ivory) 60%,var(--cream));overflow:hidden}
+.gal-lead{font-style:italic;font-size:clamp(19px,1.8vw,22px);color:var(--ink-soft);margin-top:18px}
+.gal-wrap{position:relative;margin-top:44px}
+.gal-track{display:flex;gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;
+  padding:14px max(16px,calc((100vw - 1100px) / 2)) 50px;scrollbar-width:none;overscroll-behavior-x:contain}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-item{flex:none;height:clamp(300px,52vw,460px);aspect-ratio:var(--ar);margin:0;padding:4px;border-radius:16px;scroll-snap-align:center;
+  background:var(--gold-grad);box-shadow:0 16px 34px rgba(8,40,26,.2)}
+.gal-item img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px;background:#efe4cf}
+.gal-btn{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:48px;height:48px;margin-top:-30px;border-radius:50%;cursor:pointer;color:var(--rani-d);
+  background:linear-gradient(135deg,#fffdf7,#fbeccb) padding-box,var(--gold-grad) border-box;border:1.5px solid transparent;box-shadow:0 8px 20px rgba(8,40,26,.22);transition:transform .25s,opacity .25s}
+.gal-btn:hover{transform:scale(1.08)}
+.gal-btn:disabled{opacity:0;pointer-events:none}
+.gal-btn svg{width:20px;height:20px}
+.gal-btn.prev{left:max(12px,calc((100vw - 1180px) / 2))}.gal-btn.next{right:max(12px,calc((100vw - 1180px) / 2))}
+@media (hover:none),(max-width:640px){.gal-btn{display:none}}
+.gal-dots{display:flex;justify-content:center;gap:8px;margin-top:-20px}
+.gal-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(192,138,30,.35);cursor:pointer;transition:width .3s,background .3s}
+.gal-dots button.on{width:24px;background:var(--gold)}
+
+/* countdown finished: "Just Married" celebration replaces the timer */
+.cd-wed{display:none;position:relative;padding:4px 0 6px}
+.countdown.married .units{display:none}
+.countdown.married .cd-wed{display:block}
+.wed-seal{position:relative;width:clamp(130px,22vw,180px);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.wed-seal::before{content:"";position:absolute;inset:-18%;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(214,160,50,.38) 0deg 3deg,transparent 3deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent 46%,#000 47%,#000 62%,transparent 70%);mask:radial-gradient(circle,transparent 46%,#000 47%,#000 62%,transparent 70%);
+  animation:spin 40s linear infinite}
+.wed-seal::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fffef8,#fbeccb 60%,#f1d48e);border:2px solid transparent;
+  box-shadow:inset 0 0 0 2px rgba(192,138,30,.55),inset 0 0 0 7px #fffaf0,inset 0 0 0 8px rgba(192,138,30,.4),0 14px 30px rgba(150,100,20,.3)}
+.wed-seal svg{position:relative;z-index:1;width:64%;height:64%;overflow:visible;animation:wedfloat 4s ease-in-out infinite}
+@keyframes wedfloat{50%{transform:translateY(-5px)}}
+.wed-kicker{margin-top:26px;font-family:var(--caps);font-size:clamp(11px,1.5vw,13px);letter-spacing:.32em;text-transform:uppercase;
+  background:var(--gold-deep);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wed-names{margin-top:6px;font-family:var(--script);font-size:clamp(44px,8vw,78px);line-height:1.25;color:var(--rani-d);padding:0 .15em}
+.wed-names i{font-style:normal;font-size:.7em;margin:0 .3em 0 .2em;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wed-line{max-width:520px;margin:6px auto 0;font-style:italic;font-size:clamp(17px,2vw,20px);line-height:1.6;color:var(--ink-soft)}
+.wed-together{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin-top:26px;padding:12px 26px;border-radius:999px;
+  background:linear-gradient(180deg,#145a3b,#05261a) padding-box,var(--gold-grad) border-box;border:1.5px solid transparent;box-shadow:0 10px 24px rgba(8,40,26,.25)}
+.wed-together > span{font-family:var(--caps);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-l)}
+.wed-together b{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.6vw,24px);color:#fff6d6;font-variant-numeric:lining-nums tabular-nums}
+.wed-together b small{font-family:var(--caps);font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l);margin:0 10px 0 4px}
+.wed-together b small:last-child{margin-right:0}
+.countdown.married .cd-wed > *{animation:wedin 1.1s var(--ease) both}
+.countdown.married .wed-kicker{animation-delay:.15s}.countdown.married .wed-names{animation-delay:.3s}
+.countdown.married .wed-line{animation-delay:.45s}.countdown.married .wed-together{animation-delay:.6s}
+@keyframes wedin{0%{opacity:0;transform:translateY(18px) scale(.97)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wed-seal::before,.wed-seal svg,.countdown.married .cd-wed > *{animation:none}}
 </style>
 </head>
 <body class="locked">
@@ -813,6 +865,13 @@ a.yt:hover .yt-play svg{transform:scale(1.1)}
         <div class="unit"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="54"/><circle class="prog" id="ring-h" cx="60" cy="60" r="54"/></svg><span class="n" id="cd-h">00</span></div><div class="l">Hours</div></div><i class="sep"></i>
         <div class="unit"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="54"/><circle class="prog" id="ring-m" cx="60" cy="60" r="54"/></svg><span class="n" id="cd-m">00</span></div><div class="l">Minutes</div></div><i class="sep"></i>
         <div class="unit"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="54"/><circle class="prog" id="ring-s" cx="60" cy="60" r="54"/></svg><span class="n" id="cd-s">00</span></div><div class="l">Seconds</div></div>
+      </div>
+      <div class="cd-wed" id="cdWed">
+        <div class="wed-seal"><svg viewBox="14 8 72 70" data-icon="rings" aria-hidden="true"></svg></div>
+        <div class="wed-kicker">Just Married · <span data-bind="dateDots"></span></div>
+        <div class="wed-names"><span data-bind="groom"></span> <i>&amp;</i> <span data-bind="bride"></span></div>
+        <p class="wed-line">The knot is tied. Thank you for every blessing that brought us to this moment.</p>
+        <div class="wed-together"><span>Together for</span><b id="wedFor"></b></div>
       </div>
     </div>
     <div class="cd-date reveal d2"><span data-bind="dateLong"></span><b>Muhurtham <span data-bind="muhurthamTime"></span> IST</b></div>
@@ -899,6 +958,22 @@ a.yt:hover .yt-play svg{transform:scale(1.1)}
       </div>
       <span class="tf-corner tl"><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="url(#gGold)" stroke-linecap="round"><path d="M4 56V20Q4 4 20 4h36" stroke-width="3"/><path d="M12 44V24Q12 12 24 12h20" stroke-width="1.4"/><path d="M22 22q6-8 14-4M22 22q-4 8 0 14" stroke-width="1.4"/></g><circle cx="22" cy="22" r="3.4" fill="url(#gGold)"/><circle cx="56" cy="4" r="2.4" fill="url(#gGold)"/><circle cx="4" cy="56" r="2.4" fill="url(#gGold)"/></svg></span><span class="tf-corner tr"><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="url(#gGold)" stroke-linecap="round"><path d="M4 56V20Q4 4 20 4h36" stroke-width="3"/><path d="M12 44V24Q12 12 24 12h20" stroke-width="1.4"/><path d="M22 22q6-8 14-4M22 22q-4 8 0 14" stroke-width="1.4"/></g><circle cx="22" cy="22" r="3.4" fill="url(#gGold)"/><circle cx="56" cy="4" r="2.4" fill="url(#gGold)"/><circle cx="4" cy="56" r="2.4" fill="url(#gGold)"/></svg></span><span class="tf-corner bl"><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="url(#gGold)" stroke-linecap="round"><path d="M4 56V20Q4 4 20 4h36" stroke-width="3"/><path d="M12 44V24Q12 12 24 12h20" stroke-width="1.4"/><path d="M22 22q6-8 14-4M22 22q-4 8 0 14" stroke-width="1.4"/></g><circle cx="22" cy="22" r="3.4" fill="url(#gGold)"/><circle cx="56" cy="4" r="2.4" fill="url(#gGold)"/><circle cx="4" cy="56" r="2.4" fill="url(#gGold)"/></svg></span><span class="tf-corner br"><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="url(#gGold)" stroke-linecap="round"><path d="M4 56V20Q4 4 20 4h36" stroke-width="3"/><path d="M12 44V24Q12 12 24 12h20" stroke-width="1.4"/><path d="M22 22q6-8 14-4M22 22q-4 8 0 14" stroke-width="1.4"/></g><circle cx="22" cy="22" r="3.4" fill="url(#gGold)"/><circle cx="56" cy="4" r="2.4" fill="url(#gGold)"/><circle cx="4" cy="56" r="2.4" fill="url(#gGold)"/></svg></span>
     </div>
+  </div>
+</section>
+
+<!-- ======================= ENGAGEMENT PHOTOS ======================= -->
+<section class="gallery center" id="gallery">
+  <div class="wrap reveal">
+    <div class="eyebrow">Nischitartham · 26 · 11 · 2026</div>
+    <h2 class="title">Engagement Moments</h2>
+    <svg class="lotus-div" data-icon="lotus" viewBox="0 0 180 26"></svg>
+    <p class="gal-lead">Swipe through a few of our favourite moments.</p>
+  </div>
+  <div class="gal-wrap reveal d1">
+    <button class="gal-btn prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="gal-track" id="galTrack" tabindex="0" aria-label="Engagement photos"></div>
+    <button class="gal-btn next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="gal-dots" id="galDots"></div>
   </div>
 </section>
 
@@ -1001,6 +1076,21 @@ const CONFIG = {
   photo: "",          // optional couple photo, e.g. "assets/couple.jpg" — a monogram shows when empty
   teaser: "assets/teaser.mp4",        // engagement glimpse video — the section hides when empty
   teaserPoster: "assets/teaser.jpg",  // still shown before it plays
+  // engagement photos for the scrolling strip: [file, width, height] (the section hides when empty)
+  gallery: [
+    ["assets/engagement/eng-1.jpg", 1066, 1600],
+    ["assets/engagement/eng-2.jpg", 1066, 1600],
+    ["assets/engagement/eng-3.jpg", 1066, 1600],
+    ["assets/engagement/eng-4.jpg", 1066, 1600],
+    ["assets/engagement/eng-5.jpg", 1600, 1066],
+    ["assets/engagement/eng-6.jpg", 1600, 1066],
+    ["assets/engagement/eng-7.jpg", 1600, 1066],
+    ["assets/engagement/eng-8.jpg", 1600, 1066],
+    ["assets/engagement/eng-9.jpg", 1600, 1066],
+    ["assets/engagement/eng-10.jpg", 1066, 1600],
+    ["assets/engagement/eng-11.jpg", 1600, 1066],
+    ["assets/engagement/eng-12.jpg", 1600, 1392]
+  ],
   musicUrl: "assets/song.mp3", // optional, e.g. "assets/song.mp3" — adds a music button when set
   story: [
     "What started as a chance encounter soon became endless conversations, shared dreams and countless memories together.",
@@ -1010,20 +1100,21 @@ const CONFIG = {
   engagement: ENGAGEMENT,
   // events with a `date` / `venue` use those; the rest use the wedding date & venue above
   events: [
+    { name: "Muhurtham", tag: "The Wedding", time: "8:26 PM", icon: "kalash", featured: true,
+      text: "The auspicious moment we tie the knot, amidst Vedic chants and the blessings of our elders." },
+    // live stream card, shown beside the muhurtham
+    { stream: "https://youtube.com/live/dh5m2dd4QwA", time: "7:00 PM", label: "wedding",
+      text: "Can't be there in person? Watch the wedding live and send your blessings." },
+    // solo: sits on its own row, centred, so each live stream stays beside its event
+    { name: "Dinner", tag: "Wedding Feast", time: "7:00 PM", icon: "leaf", solo: true,
+      text: "A traditional wedding feast with family and friends." },
     { name: "Engagement", tag: "Nischitartham", time: "9:30 AM", from: true, icon: "rings", featured: true,
       date: ENGAGEMENT.start, venue: ENGAGEMENT.venue, mapQuery: ENGAGEMENT.mapQuery,
       extra: "Feast from 12:00 PM",
       text: "The exchange of rings with the blessings of both our families, followed by a festive lunch." },
     // live stream card, shown beside the engagement
     { stream: ENGAGEMENT.live, date: ENGAGEMENT.start, time: "9:30 AM",
-      text: "Can't be there in person? Join us online and send your blessings." },
-    { name: "Muhurtham", tag: "The Wedding", time: "8:26 PM", icon: "kalash", featured: true,
-      text: "The auspicious moment we tie the knot, amidst Vedic chants and the blessings of our elders." },
-    // live stream card, shown beside the muhurtham
-    { stream: "https://youtube.com/live/dh5m2dd4QwA", time: "7:00 PM", label: "wedding",
-      text: "Can't be there in person? Watch the wedding live and send your blessings." },
-    { name: "Dinner", tag: "Wedding Feast", time: "7:00 PM", icon: "leaf",
-      text: "A traditional wedding feast with family and friends." }
+      text: "Can't be there in person? Join us online and send your blessings." }
   ]
 };
 
@@ -1278,7 +1369,7 @@ $('#eventGrid').innerHTML = CONFIG.events.map((e, i) => {
     e.mapQuery ? `<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.mapQuery)}" target="_blank" rel="noopener">${DIR_ICON}Directions</a>` : ''
   ].join('');
   return `
-  <article class="event reveal d${Math.min(i, 3)} ${e.featured ? 'featured' : ''}" data-arch>
+  <article class="event reveal d${Math.min(i, 3)} ${e.featured ? 'featured' : ''} ${e.solo ? 'solo' : ''}" data-arch>
     <div class="ic"><svg viewBox="${ICON_BOX[e.icon]}">${ICONS[e.icon]}</svg></div>
     <span class="tag">${e.tag}</span>
     <h3>${e.name}</h3>
@@ -1322,6 +1413,9 @@ new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadMap(); o.d
 const CIRC = 2 * Math.PI * 54;
 const UNITS = [['d', 100], ['h', 24], ['m', 60], ['s', 60]].map(([k, max]) => ({n: $('#cd-' + k), ring: $('#ring-' + k), max}));
 function tick(){
+  if (married) return;
+  if (forceMarried || Date.now() >= M) return becomeMarried();
+  counting = true;
   const ms = Math.max(0, M - Date.now());
   const v = [Math.floor(ms/864e5), Math.floor(ms/36e5)%24, Math.floor(ms/6e4)%60, Math.floor(ms/1e3)%60];
   UNITS.forEach((u, i) => {
@@ -1329,6 +1423,27 @@ function tick(){
     if (u.n.textContent !== t) { u.n.textContent = t; u.n.classList.remove('pop'); void u.n.offsetWidth; u.n.classList.add('pop'); }
     u.ring.style.strokeDashoffset = (CIRC * (1 - Math.min(1, v[i] / u.max))).toFixed(1);
   });
+}
+// when the countdown reaches zero the timer gives way to a "Just Married" panel
+// that counts up instead (preview it any time by adding ?married to the page address)
+let married = false, counting = false;
+const forceMarried = new URLSearchParams(location.search).has('married');
+function together(){
+  const ms = forceMarried ? 2*864e5 + 5*36e5 + 26*6e4 : Math.max(0, Date.now() - M);
+  const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60;
+  const part = (n, one, many) => `${n}<small>${n === 1 ? one : many}</small>`;
+  $('#wedFor').innerHTML = (d ? part(d, 'day', 'days') : '') + part(h, 'hour', 'hours') + part(m, 'min', 'mins');
+}
+function becomeMarried(){
+  married = true;
+  const sec = $('#countdown'), panel = $('.cd-panel', sec);
+  sec.classList.add('married');
+  $('.eyebrow', sec).textContent = 'Sumuhurtham';
+  $('.title', sec).textContent = 'Happily Ever After';
+  panel.removeAttribute('role'); panel.setAttribute('aria-label', 'We are married');
+  together(); setInterval(together, 30000);
+  // a shower of petals for guests watching the countdown reach zero
+  if (counting) Petals.burst();
 }
 tick(); setInterval(tick, 1000);
 // twinkling gold sparkles behind the countdown
@@ -1366,8 +1481,8 @@ tick(); setInterval(tick, 1000);
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200); }
 const engDate = fmt({weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}, new Date(CONFIG.engagement.start));
 const shareText = `You're invited to the wedding of ${CONFIG.groom} & ${CONFIG.bride}\n\n` +
-  `Engagement: ${engDate} · from 9:30 AM (feast from 12:00 PM)\n${CONFIG.engagement.venue}\nWatch live: ${CONFIG.engagement.live}\n\n` +
-  `Wedding: ${B.dateLong} · Muhurtham ${B.muhurthamTime}\n${CONFIG.venue.name}, ${CONFIG.venue.city}\nWatch live: ${CONFIG.live}`;
+  `Wedding: ${B.dateLong} · Muhurtham ${B.muhurthamTime}\n${CONFIG.venue.name}, ${CONFIG.venue.city}\nWatch live: ${CONFIG.live}\n\n` +
+  `Engagement: ${engDate} · from 9:30 AM (feast from 12:00 PM)\n${CONFIG.engagement.venue}\nWatch live: ${CONFIG.engagement.live}`;
 const pageUrl = /^https?:/.test(location.protocol) ? location.href.split('#')[0] : '';
 const fullText = pageUrl ? `${shareText}\n${pageUrl}` : shareText;
 const sheet = $('#sheet');
@@ -1407,6 +1522,54 @@ function syncMusic(){
 syncMusic();
 ['play','pause'].forEach(ev => audio.addEventListener(ev, syncMusic));
 musicBtn.addEventListener('click', () => { audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
+
+/* ---------------- engagement photos ---------------- */
+(function(){
+  const sec = $('#gallery');
+  if (!CONFIG.gallery || !CONFIG.gallery.length) { sec.remove(); return; }
+  const track = $('#galTrack'), dots = $('#galDots'), prev = $('.gal-btn.prev', sec), next = $('.gal-btn.next', sec);
+  track.innerHTML = CONFIG.gallery.map(([src, w, h], i) =>
+    `<figure class="gal-item" style="--ar:${w}/${h}"><img src="${src}" width="${w}" height="${h}" alt="Engagement photo ${i + 1}" loading="lazy" decoding="async"></figure>`).join('');
+  const items = $$('.gal-item', track);
+  dots.innerHTML = items.map((_, i) => `<button type="button" aria-label="Photo ${i + 1}"></button>`).join('');
+  const dotEls = $$('button', dots);
+  const go = i => {
+    const el = items[Math.max(0, Math.min(items.length - 1, i))];
+    track.scrollTo({left: el.offsetLeft + el.offsetWidth / 2 - track.clientWidth / 2, behavior: 'smooth'});
+  };
+  // the photo nearest the middle of the strip is the current one
+  function current(){
+    if (track.scrollLeft < 4) return 0;
+    if (track.scrollLeft + track.clientWidth > track.scrollWidth - 4) return items.length - 1;
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, d = Infinity;
+    items.forEach((el, i) => { const c = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (c < d) { d = c; best = i; } });
+    return best;
+  }
+  function sync(){
+    const i = current();
+    dotEls.forEach((b, k) => b.classList.toggle('on', k === i));
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+  }
+  dotEls.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  // arrows: jump to the nearest photo whose centred position actually moves the strip
+  const pos = el => Math.max(0, Math.min(track.scrollWidth - track.clientWidth, el.offsetLeft + el.offsetWidth / 2 - track.clientWidth / 2));
+  function step(dir){
+    const x = track.scrollLeft, list = dir > 0 ? items : [...items].reverse();
+    const el = list.find(el => dir > 0 ? pos(el) > x + 4 : pos(el) < x - 4);
+    if (el) track.scrollTo({left: pos(el), behavior: 'smooth'});
+  }
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); }
+  });
+  let raf;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, {passive: true});
+  addEventListener('resize', sync, {passive: true});
+  sync();
+})();
 
 /* ---------------- engagement glimpse ---------------- */
 // background music pauses while the video plays and comes back when it pauses or ends
